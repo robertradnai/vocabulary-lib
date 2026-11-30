@@ -30,17 +30,22 @@ progress are read from and written to text.
 | dataaccess | `vocabulary/dataaccess.py` | Word list from CSV + progress JSON, progress to JSON | srv |
 | legacy | `vocabulary/vocabulary.py`, `vocabulary/stateless.py` | Old `Vocabulary` class API; no contract | lib tests only |
 
-Dependency rules:
+Dependency rules (allow-list: a component may use only what its row lists;
+anything not listed is forbidden; tests are not covered):
 
-| Component | May use | Must not use |
+| Component | Allowed internal | Allowed external |
 |---|---|---|
-| wordlist | `dataclasses_json` | any other component |
-| learningprogress | standard library only | any other component |
-| alternatives | wordlist, `ngram` | wordlistquiz, dataaccess, legacy |
-| wordlistquiz | wordlist, learningprogress, alternatives | dataaccess, legacy |
-| dataaccess | wordlist, `openpyxl` | learningprogress, alternatives, wordlistquiz, legacy |
-| legacy | anything in the library | — (no component may use legacy) |
-| whole library | — | Flask, SQLAlchemy, anything from vocabulary-srv or the network |
+| wordlist | — | `dataclasses-json` |
+| learningprogress | — | — |
+| alternatives | wordlist | `ngram` |
+| wordlistquiz | wordlist, learningprogress, alternatives | — |
+| dataaccess | wordlist | `openpyxl` |
+| legacy | wordlist, learningprogress, alternatives, dataaccess, legacy | — |
+| all components | — | Python standard library |
+
+No row lists legacy except legacy itself, so nothing else may use it. The
+package root `vocabulary/__init__.py` belongs to wordlist (it re-exports
+`WordList`).
 
 ## Data formats
 
@@ -240,3 +245,5 @@ They are kept (Q24).
 - Word-list CSV files have no header line (Q34); blank lines are skipped
   (Q36); a word list has at least one flashcard (Q35). `quiz_type` has no
   effect (Q37); the quiz-round rules are the as-is ones (Q38).
+- Dependency rules are allow-lists ("Allowed internal", "Allowed external"):
+  anything not listed is forbidden (Q45, approved 2026-11-30).
