@@ -7,10 +7,10 @@ workspace rules in `../AGENTS.md` first. Working branch: `feature/restructuring`
 
 ## Commands
 
-- `make setup`: create `venv/` (Python from `.python-version`, 3.10) and install the package editable with dev tools.
+- `make setup`: create `venv/` (Python version from `requires-python` in `pyproject.toml`, 3.10) and install the package editable with dev tools.
 - `make check`: flake8 (fails on syntax errors/undefined names, other findings are warnings) and pytest on all tests; exit code 0 = pass.
 - Dependency rules are the allow-list table "Dependency rules" in `ARCHITECTURE.md`. There is no automatic check, so check imports you add against the table; a change of the table is a contract change.
-- `make check PYTHON=python3.12 VENV=venv312`: the same on Python 3.12 in a separate venv. CI runs both versions (`.github/workflows/test.yml`).
+- CI (`.github/workflows/test.yml`) runs `make check` with the version from `pyproject.toml`; the lib is tested on one Python version only (Step 11 moves lib and srv to 3.12 together).
 
 ## Layout
 

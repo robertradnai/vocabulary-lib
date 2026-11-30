@@ -7,7 +7,7 @@ name = "vocabulary-RR"
 version = "0.1"
 description = "Vocabulary app package"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = "==3.10.*"
 authors = [{ name = "Robert Radnai" }]
 dependencies = [
     "openpyxl>=3.1",
