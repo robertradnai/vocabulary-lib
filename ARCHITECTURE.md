@@ -55,7 +55,7 @@ package root `vocabulary/__init__.py` belongs to wordlist (it re-exports
   translation in `lang2` (the learner's language); column 3, optional:
   remarks. Further columns are ignored.
 - No header line: every line is a flashcard (Q34).
-- Blank lines are skipped (Q36; known deviation LIB-DEV-1).
+- Blank lines are skipped (Q36).
 - The row key of a flashcard is its 0-based position among the non-blank
   lines.
 - The language names are not in the file; they come from the shared-list
@@ -221,13 +221,7 @@ Interface:
 | LIB-DA-5 | a 2-line CSV and progress `{"0": 5, "1": 8}` | a word list is built | codes `{0: 5, 1: 8}` |
 | LIB-DA-6 | a 1-line CSV and progress `{"0": 5, "1": 8}` | a word list is built | `ValueError` |
 | LIB-DA-7 | progress `{0: 5, 1: 8}` | it is saved as JSON | `'{"0": 5, "1": 8}'` |
-| LIB-DA-8 | CSV `a,b,` / *(blank line)* / `c,d,` | a word list is built | 2 flashcards: row 0 = `a`, row 1 = `c` (known deviation LIB-DEV-1) |
-
-## Known deviations
-
-| ID | Row | Today | Contract |
-|---|---|---|---|
-| LIB-DEV-1 | LIB-DA-8 | a blank line in the CSV raises `IndexError` | blank lines are skipped |
+| LIB-DA-8 | CSV `a,b,` / *(blank line)* / `c,d,` | a word list is built | 2 flashcards: row 0 = `a`, row 1 = `c` |
 
 ## Legacy
 

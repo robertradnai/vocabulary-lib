@@ -60,9 +60,8 @@ def test_lib_da_7():
     assert save_word_list_learning_progress_json({0: 5, 1: 8}) == '{"0": 5, "1": 8}'
 
 
-@pytest.mark.xfail(strict=True, reason="LIB-DEV-1: a blank line in the CSV raises IndexError")
 def test_lib_da_8():
-    """2 flashcards: row 0 = a, row 1 = c (known deviation LIB-DEV-1)"""
+    """2 flashcards: row 0 = a, row 1 = c"""
     word_list = build_word_list_csv("Finnish", "English", "a,b,\n\nc,d,\n")
 
     assert sorted(word_list.flashcards.keys()) == [0, 1]
