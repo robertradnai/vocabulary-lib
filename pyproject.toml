@@ -16,10 +16,80 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "flake8"]
+dev = ["pytest", "flake8", "import-linter"]
 
 [tool.setuptools.packages.find]
 include = ["vocabulary*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Dependency rules: mirrors the "Dependency rules" table in ARCHITECTURE.md.
+# Change only together with that table (contract change). Run: lint-imports
+[tool.importlinter]
+root_package = "vocabulary"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "wordlist uses no other component and only dataclasses_json"
+type = "forbidden"
+source_modules = ["vocabulary.models"]
+forbidden_modules = [
+    "vocabulary.learningprogress", "vocabulary.alternatives", "vocabulary.wordlistquiz",
+    "vocabulary.dataaccess", "vocabulary.vocabulary", "vocabulary.stateless",
+    "ngram", "openpyxl", "flask", "sqlalchemy", "requests",
+]
+
+[[tool.importlinter.contracts]]
+name = "learningprogress uses the standard library only"
+type = "forbidden"
+source_modules = ["vocabulary.learningprogress"]
+forbidden_modules = [
+    "vocabulary.models", "vocabulary.alternatives", "vocabulary.wordlistquiz",
+    "vocabulary.dataaccess", "vocabulary.vocabulary", "vocabulary.stateless",
+    "dataclasses_json", "ngram", "openpyxl", "flask", "sqlalchemy", "requests",
+]
+
+[[tool.importlinter.contracts]]
+name = "alternatives must not use wordlistquiz, dataaccess, legacy"
+type = "forbidden"
+source_modules = ["vocabulary.alternatives"]
+forbidden_modules = [
+    "vocabulary.wordlistquiz", "vocabulary.dataaccess",
+    "vocabulary.vocabulary", "vocabulary.stateless",
+    "openpyxl", "flask", "sqlalchemy", "requests",
+]
+
+[[tool.importlinter.contracts]]
+name = "wordlistquiz must not use dataaccess, legacy"
+type = "forbidden"
+source_modules = ["vocabulary.wordlistquiz"]
+forbidden_modules = [
+    "vocabulary.dataaccess", "vocabulary.vocabulary", "vocabulary.stateless",
+    "openpyxl", "flask", "sqlalchemy", "requests",
+]
+
+[[tool.importlinter.contracts]]
+name = "dataaccess must not use learningprogress, alternatives, wordlistquiz, legacy"
+type = "forbidden"
+source_modules = ["vocabulary.dataaccess"]
+forbidden_modules = [
+    "vocabulary.learningprogress", "vocabulary.alternatives", "vocabulary.wordlistquiz",
+    "vocabulary.vocabulary", "vocabulary.stateless",
+    "ngram", "flask", "sqlalchemy", "requests",
+]
+
+[[tool.importlinter.contracts]]
+name = "no component uses legacy"
+type = "forbidden"
+source_modules = [
+    "vocabulary.models", "vocabulary.learningprogress", "vocabulary.alternatives",
+    "vocabulary.wordlistquiz", "vocabulary.dataaccess",
+]
+forbidden_modules = ["vocabulary.vocabulary", "vocabulary.stateless"]
+
+[[tool.importlinter.contracts]]
+name = "whole library must not use Flask, SQLAlchemy, requests, vocabulary_srv"
+type = "forbidden"
+source_modules = ["vocabulary"]
+forbidden_modules = ["flask", "sqlalchemy", "requests", "vocabulary_srv"]

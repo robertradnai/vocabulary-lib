@@ -7,3 +7,4 @@
 - `tests/test_basics.py` has helpers that write pickles into `tests/testdata/`.
 - flake8 non-blocking warnings (style, complexity) are reported but not fixed.
 - No lock file: dependencies are ranges (`openpyxl>=3.1`, `ngram>=4`, `dataclasses-json>=0.6`), so CI may pick up new releases.
+- import-linter approximations of the ARCHITECTURE.md dependency rules: (a) "may use" is not enforced, only "must not use" (the allowed externals are expressed as forbidden lists of the other externals: ngram, openpyxl, dataclasses_json, flask, sqlalchemy, requests); other third-party packages are not listed. (b) "the network" is covered by `requests` only, not by standard-library modules (`urllib`, `socket`), which import-linter does not see. (c) `from vocabulary import X` in a component counts as use of the package root, which re-exports `WordList`; indirect chains through the root are caught for modules the importer must not use.

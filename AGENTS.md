@@ -8,7 +8,8 @@ workspace rules in `../AGENTS.md` first. Working branch: `feature/restructuring`
 ## Commands
 
 - `make setup`: create `venv/` (Python from `.python-version`, 3.10) and install the package editable with dev tools.
-- `make check`: flake8 (fails on syntax errors/undefined names, other findings are warnings) and pytest on all tests; exit code 0 = pass.
+- `make check`: flake8 (fails on syntax errors/undefined names, other findings are warnings), `lint-imports` (import-linter, dependency rules) and pytest on all tests; exit code 0 = pass.
+- `venv/bin/lint-imports`: only the dependency rules. The contracts in `pyproject.toml` (`[tool.importlinter]`) mirror the "Dependency rules" table in `ARCHITECTURE.md` and change only together with it (contract change).
 - `make check PYTHON=python3.12 VENV=venv312`: the same on Python 3.12 in a separate venv. CI runs both versions (`.github/workflows/test.yml`).
 
 ## Layout
