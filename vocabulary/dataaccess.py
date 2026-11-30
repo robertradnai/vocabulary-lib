@@ -223,5 +223,6 @@ def read_flashcards_from_csv_string(csv_string: str, ignore_first_line):
             remarks=remarks
         )
 
+    # Blank lines are skipped; row keys count the remaining lines.
     return {row_index: row_to_flashcard(row) for row_index, row
-            in enumerate(csv_rows)}
+            in enumerate(row for row in csv_rows if row)}
