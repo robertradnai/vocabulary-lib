@@ -25,30 +25,51 @@
   shall also be possible.
 
 # How to install
-* cd into the repository root
-* ```shell script
-    pip install .
-    ```
+```shell
+pip install .
+```
+Requires Python 3.10 or newer. Dependencies (`openpyxl`, `ngram>=4`,
+`dataclasses-json`) are installed automatically.
+
 # How to use
 ```python
-from vocabulary.vocabulary import Vocabulary
-voc = Vocabulary()
-# Load Excel word list (lang1: first column, lang2: second column, remarks: third column).
-# Fourth column must be left empty
-voc.load("word_list.xlsx")
-# Choose a sheet
-voc.set_current_word_sheet("sheet name")
-# Get a question
-show_flashcard, question, flashcard = voc.choice_quiz()
-# Answer question
-is_correct, flashcard2 = voc.answer_choice_quiz("answer")
-# Get learning progress
-learning_progress = voc.get_progress()
-# Save learning progress
-voc.save()
+from vocabulary.dataaccess import build_word_list_csv, save_word_list_learning_progress_json
+from vocabulary.wordlistquiz import create_quiz_round, submit_answers, get_learning_progress
+
+# Flashcards from CSV text: lang1, lang2, remarks (optional) per line
+csv_str = "Finnish,English,Description\ntalo,house,\nhuone,room,\nkissa,cat,\n"
+word_list = build_word_list_csv("Finnish", "English", csv_str)
+# Optional second form: restore saved progress (JSON text, row key -> code)
+# word_list = build_word_list_csv("Finnish", "English", csv_str, progress_json)
+
+# Create a quiz round; the last argument is the pool of expressions
+# from which incorrect answer options are picked
+quiz_round = create_quiz_round(word_list, "", ["koira", "auto", "puu", "lintu"])
+for entry in quiz_round:
+    if entry.flashcard is not None:   # flashcard to show first
+        print(entry.flashcard.lang1, entry.flashcard.lang2)
+    else:                             # multiple-choice question
+        print(entry.question.instruction_content, entry.question.options)
+
+# Submit answers (row key -> correct or not); returns the updated word list
+answers = {e.question.row_key: True for e in quiz_round if e.question is not None}
+word_list = submit_answers(word_list, answers)
+
+print(get_learning_progress(word_list))  # 0.0 .. 1.0
+progress_json = save_word_list_learning_progress_json(word_list.learning_progress_codes)
 ```
-# How to create binary package and source distribution
+The legacy modules `vocabulary.vocabulary` and `vocabulary.stateless` are
+kept for now but are not documented and should not get new users.
+
+# How to run the tests
+```shell
+make setup   # creates venv/ with Python 3.10 and installs the package with dev tools
+make check   # flake8 + pytest, run from the repository root
+make check PYTHON=python3.12 VENV=venv312   # the same on Python 3.12
 ```
-pip install --upgrade setuptools wheel
-python setup.py sdist bdist_wheel
+
+# How to create a binary package and source distribution
+```shell
+pip install build
+python -m build
 ```

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vocabulary-RR"
+version = "0.1"
+description = "Vocabulary app package"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Robert Radnai" }]
+dependencies = [
+    "openpyxl>=3.1",
+    "ngram>=4",
+    "dataclasses-json>=0.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "flake8"]
+
+[tool.setuptools.packages.find]
+include = ["vocabulary*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
