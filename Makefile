@@ -1,6 +1,6 @@
 # PYTHON selects the interpreter, VENV the environment directory.
 # The version comes from requires-python in pyproject.toml (single source of truth);
-# sed, not tomllib, because CI's python3 may be 3.10.
+# sed, not tomllib, because CI's python3 may be older than the target.
 PY_VERSION := $(shell sed -n 's/^requires-python *= *"==\([0-9]*\.[0-9]*\).*/\1/p' pyproject.toml)
 $(if $(PY_VERSION),,$(error requires-python not found in pyproject.toml))
 PYTHON ?= python$(PY_VERSION)

@@ -28,7 +28,7 @@
 ```shell
 pip install .
 ```
-Requires Python 3.10. Dependencies (`openpyxl`, `ngram>=4`,
+Requires Python 3.12. Dependencies (`openpyxl`, `ngram>=4`,
 `dataclasses-json`) are installed automatically.
 
 # How to use
@@ -63,7 +63,7 @@ kept for now but are not documented and should not get new users.
 
 # How to run the tests
 ```shell
-make setup   # creates venv/ with Python 3.10 and installs the package with dev tools
+make setup   # creates venv/ with Python 3.12 and installs the package with dev tools
 make check   # flake8 + pytest, run from the repository root
 ```
 
